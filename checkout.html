@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | SMS Madobai Eyewears</title>
+  <meta name="description" content="Complete your eyewear order with Paystack, Flutterwave, Bank Transfer, Pay on Delivery, or WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">Secure checkout &bull; Free delivery on orders above <strong>₦80,000</strong></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><svg class="brand-logo-icon" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="17" cy="18" r="10"/><circle cx="47" cy="18" r="10"/><path d="M27 17c2-3 8-3 10 0"/><path d="M7 15 3 10"/><path d="M57 15l4-5"/></svg><span class="brand-logo-text">SMS Madobai<small>Eyewears</small></span></a>
+      <nav><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="lenses.html">Prescription Lenses</a></li><li><a href="repairs.html">Repairs</a></li><li><a href="how-to-order.html">How to Order</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button type="button" class="icon-btn" data-open-cart aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge-count hidden" data-cart-count>0</span></button>
+        <button type="button" class="icon-btn menu-toggle" data-open-menu aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-nav"><div class="mobile-nav-backdrop" data-close-menu></div><div class="mobile-nav-panel"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-logo" style="font-size:1.05rem;">SMS Madobai Eyewears</span><button type="button" class="icon-btn" data-close-menu>&times;</button></div><ul class="mobile-nav-links"><li><a href="index.html">Home <span>&rsaquo;</span></a></li><li><a href="shop.html">Shop All <span>&rsaquo;</span></a></li><li><a href="lenses.html">Prescription Lenses <span>&rsaquo;</span></a></li><li><a href="repairs.html">Repairs <span>&rsaquo;</span></a></li><li><a href="how-to-order.html">How to Order <span>&rsaquo;</span></a></li><li><a href="about.html">About <span>&rsaquo;</span></a></li><li><a href="contact.html">Contact <span>&rsaquo;</span></a></li></ul></div></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Checkout</span></div>
+        <span class="eyebrow">Final Step</span>
+        <h1>Checkout &amp; Order Summary</h1>
+        <p>Enter your delivery details, pick your preferred payment method, or send your cart straight to WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="checkout-workspace" class="checkout-layout">
+          <form id="checkout-form" class="form-card">
+            <div class="quick-swing-bar" style="margin-bottom:18px;">
+              <a href="index.html" class="quick-swing-link">&larr; Home</a>
+              <a href="shop.html" class="quick-swing-link">Shop Frames</a>
+              <a href="lenses.html" class="quick-swing-link">Lenses</a>
+              <a href="repairs.html" class="quick-swing-link">Repairs</a>
+            </div>
+            <h2 style="font-size:1.5rem;margin-bottom:6px;">Quick Delivery Info</h2>
+            <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 18px;">Just 3 quick fields — no email or account needed.</p>
+            <div class="form-grid cols-2" style="margin-bottom:24px;">
+              <div class="field"><label for="co-name">Full Name *</label><input id="co-name" required placeholder="Your full name" autocomplete="name" /></div>
+              <div class="field"><label for="co-phone">Phone / WhatsApp Number *</label><input id="co-phone" type="tel" required placeholder="0813 000 0000" autocomplete="tel" /></div>
+              <div class="field full"><label for="co-address">Delivery Address &amp; City/State *</label><input id="co-address" required placeholder="Street, landmark, city &amp; state (e.g. Sabon Gari, Kano)" autocomplete="street-address" /></div>
+              <div class="field full"><label for="co-notes">Optional Note (e.g. prescription or delivery time)</label><input id="co-notes" placeholder="Optional — leave blank if none" /></div>
+            </div>
+
+            <h2 style="font-size:1.5rem;margin-bottom:14px;">Choose How to Pay</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="OPay Wallet" checked />
+                <div style="width:100%;">
+                  <strong>OPay Wallet (Fastest)</strong>
+                  <div style="font-size:0.83rem;color:var(--ink-soft);">Instant transfer to <strong>8137023157</strong> (OPay Microfinance &bull; Mahmud Hussain Abdullahi).</div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Bank Transfer" />
+                <div><strong>Bank Transfer</strong><div style="font-size:0.83rem;color:var(--ink-soft);">Transfer from any Nigerian bank app into our account below.</div></div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Pay on Delivery" />
+                <div><strong>Pay on Delivery</strong><div style="font-size:0.83rem;color:var(--ink-soft);" data-config="payOnDeliveryNote">Available within selected city zones only.</div></div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Paystack" />
+                <div><strong>Pay Online (Card / USSD — Paystack)</strong><div style="font-size:0.83rem;color:var(--ink-soft);">Instant card payment (placeholder key ready in config.js).</div></div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Flutterwave" />
+                <div><strong>Pay Online (Flutterwave)</strong><div style="font-size:0.83rem;color:var(--ink-soft);">Card or transfer (placeholder key ready in config.js).</div></div>
+              </label>
+            </div>
+
+            <div id="co-inline-paybox" class="bank-box" style="margin-bottom:22px;">
+              <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.1em;color:#E5C582;margin-bottom:6px;">Pay Easily With OPay / Bank Transfer</div>
+              <div>Bank: <strong>OPay Microfinance</strong></div>
+              <div>Account Name: <strong>Mahmud Hussain Abdullahi</strong></div>
+              <div class="copy-row">
+                <span>Account Number: <strong style="font-size:1.18rem;letter-spacing:0.04em;">8137023157</strong></span>
+                <button type="button" class="copy-btn" id="co-inline-copy-btn">Copy Number</button>
+              </div>
+              <p style="margin:6px 0 0;font-size:0.82rem;color:rgba(244,239,228,0.82);">1. Copy &amp; pay &nbsp;•&nbsp; 2. Tap <strong>Place Order</strong> below &nbsp;•&nbsp; 3. Send receipt on WhatsApp for fast delivery.</p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button type="submit" class="btn btn-primary" style="font-size:1rem;padding:15px 24px;">Place Order Now</button>
+              <a id="co-whatsapp-btn" target="_blank" rel="noopener" class="btn btn-whatsapp">Or Order in 1 Tap on WhatsApp</a>
+            </div>
+          </form>
+
+          <aside class="form-card">
+            <h3 style="font-size:1.35rem;margin-bottom:16px;">Order Summary</h3>
+            <div id="checkout-items" style="display:flex;flex-direction:column;gap:14px;margin-bottom:18px;"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
+              <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">₦0</span></div>
+              <div class="summary-row"><span>Delivery</span><span id="co-delivery">₦0</span></div>
+              <div class="summary-row total"><span>Total</span><span id="co-total">₦0</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="order-confirmation" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><div>&copy; <span id="copyright-year">2026</span> SMS Madobai Eyewears.</div><div class="payment-pills"><span class="payment-pill">OPay Wallet</span><span class="payment-pill">Bank Transfer</span><span class="payment-pill">Paystack</span><span class="payment-pill">Flutterwave</span><span class="payment-pill">Pay on Delivery</span></div></div></div>
+  </footer>
+
+  <div id="cart-drawer" class="drawer-wrap" role="dialog" aria-modal="true"><div class="drawer-backdrop" data-close-cart></div><div class="drawer-panel"><div class="drawer-header"><h3>Your Bag</h3><button type="button" class="icon-btn" data-close-cart>&times;</button></div><div id="cart-drawer-body" class="drawer-body"></div><div class="drawer-footer"><div id="cart-free-note" style="font-size:0.78rem;color:var(--gold-text);font-weight:600;"></div><div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0</span></div><div class="summary-row"><span>Delivery</span><span id="cart-delivery">₦0</span></div><div class="summary-row total"><span>Total</span><span id="cart-total">₦0</span></div><a href="checkout.html" class="btn btn-primary" style="width:100%;">Refresh Checkout</a></div></div></div>
+  <a data-wa-link target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg><span>Chat on WhatsApp</span></a>
+  <div id="site-toast" class="toast" role="status"></div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

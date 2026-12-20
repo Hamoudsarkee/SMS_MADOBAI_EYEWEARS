@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Lenses Nigeria | Single Vision, Blue-Light &amp; Progressive — SMS Madobai</title>
+  <meta name="description" content="Explore single vision, bifocal, progressive, blue-light, photochromic transition, anti-glare, and high-index thin lenses. Submit or upload your eye prescription online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="announcement-bar">Need help reading your prescription? <strong>Chat with us on WhatsApp</strong> for free guidance.</div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><svg class="brand-logo-icon" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="17" cy="18" r="10"/><circle cx="47" cy="18" r="10"/><path d="M27 17c2-3 8-3 10 0"/><path d="M7 15 3 10"/><path d="M57 15l4-5"/></svg><span class="brand-logo-text">SMS Madobai<small>Eyewears</small></span></a>
+      <nav><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="lenses.html" class="active">Prescription Lenses</a></li><li><a href="repairs.html">Repairs</a></li><li><a href="how-to-order.html">How to Order</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <a href="shop.html?view=wishlist" class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="badge-count hidden" data-wishlist-count>0</span></a>
+        <button type="button" class="icon-btn" data-open-cart aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge-count hidden" data-cart-count>0</span></button>
+        <button type="button" class="icon-btn menu-toggle" data-open-menu aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-nav"><div class="mobile-nav-backdrop" data-close-menu></div><div class="mobile-nav-panel"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="brand-logo" style="font-size:1.05rem;">SMS Madobai Eyewears</span><button type="button" class="icon-btn" data-close-menu>&times;</button></div><ul class="mobile-nav-links"><li><a href="index.html">Home <span>&rsaquo;</span></a></li><li><a href="shop.html">Shop All <span>&rsaquo;</span></a></li><li><a href="lenses.html" class="active">Prescription Lenses <span>&rsaquo;</span></a></li><li><a href="repairs.html">Repairs <span>&rsaquo;</span></a></li><li><a href="how-to-order.html">How to Order <span>&rsaquo;</span></a></li><li><a href="about.html">About <span>&rsaquo;</span></a></li><li><a href="contact.html">Contact <span>&rsaquo;</span></a></li></ul></div></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Prescription Lenses</span></div>
+        <span class="eyebrow">Optical Precision</span>
+        <h1>Medical &amp; Everyday Prescription Lenses</h1>
+        <p>Understand your lens options clearly, compare starting prices in Naira, and upload or enter your eye prescription in under two minutes.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Compare Lens Types</span>
+          <h2>Find the Right Lens for Your Eyes</h2>
+        </div>
+        <div id="lens-types-grid" class="service-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rx-form-section">
+      <div class="container" style="max-width:860px;">
+        <div class="section-header center">
+          <span class="eyebrow">Easy Submission</span>
+          <h2>Enter or Upload Your Prescription</h2>
+          <p class="section-subtitle">Leave fields blank if you upload a photo of your optometrist slip — our team will verify every detail before fitting.</p>
+        </div>
+
+        <form id="rx-form" class="form-card">
+          <div class="form-grid cols-2" style="margin-bottom:20px;">
+            <div class="field"><label for="rx-name">Full Name *</label><input id="rx-name" required placeholder="e.g. Zainab Yusuf" /></div>
+            <div class="field"><label for="rx-phone">Phone / WhatsApp Number *</label><input id="rx-phone" type="tel" required placeholder="0803 000 0000" /></div>
+            <div class="field">
+              <label for="rx-lens-type">Preferred Lens Type *</label>
+              <select id="rx-lens-type">
+                <option>Single Vision Lenses</option>
+                <option>Bifocal Lenses</option>
+                <option>Progressive (No-Line) Lenses</option>
+                <option>Blue-Light Filter Lenses</option>
+                <option>Photochromic (Transition) Lenses</option>
+                <option>Anti-Glare (AR) Coating</option>
+                <option>High-Index Thin Lenses</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rx-coating">Lens Coating / Upgrade</label>
+              <select id="rx-coating">
+                <option>Anti-Glare + Scratch Resistant</option>
+                <option>Blue-Light Shield</option>
+                <option>Photochromic Grey (Transitions)</option>
+                <option>Photochromic Brown (Transitions)</option>
+                <option>Standard Clear Coating</option>
+              </select>
+            </div>
+            <div class="field full"><label for="rx-frame">Frame Name (if chosen from our shop or your own frame)</label><input id="rx-frame" placeholder="e.g. Aurelia Round Gold — or 'I already have a frame'" /></div>
+          </div>
+
+          <div class="form-grid cols-2" style="margin-bottom:20px;">
+            <div class="rx-eye-box">
+              <h4>Right Eye (OD)</h4>
+              <div class="form-grid cols-3">
+                <div class="field"><label for="od-sph">Sphere (SPH)</label><input id="od-sph" placeholder="-1.50" /></div>
+                <div class="field"><label for="od-cyl">Cylinder (CYL)</label><input id="od-cyl" placeholder="-0.50" /></div>
+                <div class="field"><label for="od-axis">Axis</label><input id="od-axis" placeholder="180" /></div>
+              </div>
+            </div>
+            <div class="rx-eye-box">
+              <h4>Left Eye (OS)</h4>
+              <div class="form-grid cols-3">
+                <div class="field"><label for="os-sph">Sphere (SPH)</label><input id="os-sph" placeholder="-1.25" /></div>
+                <div class="field"><label for="os-cyl">Cylinder (CYL)</label><input id="os-cyl" placeholder="-0.25" /></div>
+                <div class="field"><label for="os-axis">Axis</label><input id="os-axis" placeholder="175" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2" style="margin-bottom:20px;">
+            <div class="field"><label for="rx-pd">PD — Pupillary Distance (mm)</label><input id="rx-pd" placeholder="e.g. 62" /><span class="field-hint">Not sure? Leave blank or check our How to Order FAQ.</span></div>
+            <div class="field">
+              <label for="rx-file">Upload Prescription Photo (Optional)</label>
+              <label for="rx-file" class="upload-zone" style="display:block;font-weight:500;">
+                Click to upload prescription slip (JPG, PNG, PDF)
+                <input id="rx-file" type="file" accept="image/*,.pdf" class="sr-only" />
+              </label>
+              <div id="rx-preview" class="upload-preview"><img id="rx-thumb" alt="Prescription preview" /><span id="rx-file-name" style="font-size:0.84rem;"></span></div>
+            </div>
+            <div class="field full"><label for="rx-notes">Additional Notes</label><textarea id="rx-notes" placeholder="Reading ADD power, tint preference, or delivery questions..."></textarea></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="submit" class="btn btn-primary">Submit Prescription Request</button>
+            <a data-wa-link data-wa-msg="Hello SMS Madobai Eyewears! I want to send a photo of my eye prescription for a quote." target="_blank" rel="noopener" class="btn btn-whatsapp">Send Slip on WhatsApp</a>
+          </div>
+
+          <div id="rx-success" class="success-banner">
+            <strong>Prescription received!</strong> Reference: <strong id="rx-ref-id"></strong>. Our optical team will review and confirm pricing.
+            <div style="margin-top:12px;"><a id="rx-wa-link" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Forward Summary via WhatsApp</a></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;"><div>&copy; <span id="copyright-year">2026</span> SMS Madobai Eyewears.</div><div class="payment-pills"><span class="payment-pill">Paystack</span><span class="payment-pill">Flutterwave</span><span class="payment-pill">Bank Transfer</span><span class="payment-pill">Pay on Delivery</span></div></div>
+    </div>
+  </footer>
+
+  <div id="cart-drawer" class="drawer-wrap" role="dialog" aria-modal="true"><div class="drawer-backdrop" data-close-cart></div><div class="drawer-panel"><div class="drawer-header"><h3>Your Bag</h3><button type="button" class="icon-btn" data-close-cart>&times;</button></div><div id="cart-drawer-body" class="drawer-body"></div><div class="drawer-footer"><div id="cart-free-note" style="font-size:0.78rem;color:var(--gold-text);font-weight:600;"></div><div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0</span></div><div class="summary-row"><span>Delivery</span><span id="cart-delivery">₦0</span></div><div class="summary-row total"><span>Total</span><span id="cart-total">₦0</span></div><a href="checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a><a id="cart-whatsapp-btn" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">Send Order via WhatsApp</a></div></div></div>
+  <a data-wa-link target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg><span>Chat on WhatsApp</span></a>
+  <div id="site-toast" class="toast" role="status"></div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
