@@ -1,0 +1,10 @@
+{
+  "name": "sms-madobai-eyewears",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SMS Madobai Eyewears static storefront with Vercel serverless Gemini AI assistant",
+  "dependencies": {
+    "@google/genai": "^3.11.1"
+  }
+}

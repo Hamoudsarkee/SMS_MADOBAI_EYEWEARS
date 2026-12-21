@@ -857,6 +857,17 @@
     );
   }
 
+  // ---- Load AI Assistant Widget (customer pages only) ----
+  function initChatbotWidget() {
+    const path = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    if (path === "admin.html" || document.getElementById("madobai-chat-script")) return;
+    const s = document.createElement("script");
+    s.id = "madobai-chat-script";
+    s.src = "js/chatbot.js";
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
   // ---- Init ----
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
@@ -864,6 +875,7 @@
     updateBadges();
     initShell();
     initMobileBottomNav();
+    initChatbotWidget();
     renderCategories();
     renderFeaturedCarousel("all");
     initCarouselControls();
