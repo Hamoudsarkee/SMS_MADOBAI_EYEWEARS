@@ -77,10 +77,4 @@ window.SITE_CONFIG = {
     defaultDescription:
       "Shop stylish eyeglass frames, prescription medical lenses, sunglasses, cases, cleaning accessories, and expert frame repairs in Nigeria. Affordable prices & fast delivery.",
   },
-
-  // Admin Demo Credentials (for local preview before connecting Supabase)
-  adminDemo: {
-    email: "admin@smsmadobaieyewears.com",
-    passcodeHint: "Demo preview passcode: madobai2026",
-  },
 };

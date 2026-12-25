@@ -44,7 +44,7 @@ To use **your own real photos**:
 
 ### Option B — Use the Built-in Admin Dashboard (`admin.html`)
 1. Open **`admin.html`** (or click **Admin Dashboard** in the footer).
-2. Enter the demo passcode: **`madobai2026`**.
+2. Sign in with the admin password configured in your Vercel **`ADMIN_PASSWORD`** environment variable (never stored in GitHub or frontend code).
 3. Add new products, upload photos, edit prices, hide items, mark sold out, and view orders, prescription submissions, and repair requests.
 4. Click **Export Products JSON** to download your updated list.
 

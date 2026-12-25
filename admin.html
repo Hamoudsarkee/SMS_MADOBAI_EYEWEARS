@@ -30,8 +30,9 @@
         <h1 style="font-size:1.85rem;margin-bottom:8px;">Admin Login</h1>
         <p style="color:var(--ink-soft);font-size:0.9rem;margin:0 0 20px;">Manage products, prices, stock, customer orders, prescription submissions, and repair requests without touching code.</p>
         <form id="admin-login-form" class="form-grid">
-          <div class="field"><label for="admin-pass">Passcode</label><input id="admin-pass" type="password" required placeholder="Enter passcode" /><span class="field-hint">Demo preview passcode: <strong>madobai2026</strong></span></div>
-          <button type="submit" class="btn btn-primary">Sign In</button>
+          <div class="field"><label for="admin-pass">Password</label><input id="admin-pass" type="password" autocomplete="current-password" required placeholder="Enter admin password" /></div>
+          <div id="admin-login-error" class="field-hint" style="color:var(--danger);display:none;" role="alert"></div>
+          <button type="submit" id="admin-login-btn" class="btn btn-primary">Sign In</button>
         </form>
       </div>
 

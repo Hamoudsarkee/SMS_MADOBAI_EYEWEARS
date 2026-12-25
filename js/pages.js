@@ -15,7 +15,6 @@
   const REPAIRS_KEY = "sms_madobai_repairs_v1";
   const RX_KEY = "sms_madobai_rx_v1";
   const MESSAGES_KEY = "sms_madobai_messages_v1";
-  const ADMIN_AUTH_KEY = "sms_madobai_admin_auth_v1";
 
   const esc = (s) => (APP.escapeHtml ? APP.escapeHtml(s) : String(s || ""));
   const fmt = (n) => (APP.formatNaira ? APP.formatNaira(n) : "₦" + Number(n || 0).toLocaleString());
@@ -691,10 +690,14 @@
 
   // ============================================================
   // 8. ADMIN DASHBOARD (admin.html)
+  // All logins and admin actions are verified on the server via
+  // /api/admin/login, /api/admin/session, /api/admin/action.
   // ============================================================
   function initAdminPage() {
     const loginCard = document.getElementById("admin-login-card");
     const appPanel = document.getElementById("admin-panel");
+    const loginErrorEl = document.getElementById("admin-login-error");
+    const loginBtn = document.getElementById("admin-login-btn");
     if (!loginCard || !appPanel) return;
 
     function getAllEditableProducts() {
@@ -709,9 +712,19 @@
       localStorage.setItem(APP.PRODUCTS_OVERRIDE_KEY, JSON.stringify(list));
     }
 
+    function showLogin(errorMsg) {
+      appPanel.style.display = "none";
+      loginCard.style.display = "block";
+      if (loginErrorEl) {
+        loginErrorEl.textContent = errorMsg || "";
+        loginErrorEl.style.display = errorMsg ? "block" : "none";
+      }
+    }
+
     function showPanel() {
       loginCard.style.display = "none";
       appPanel.style.display = "block";
+      if (loginErrorEl) loginErrorEl.style.display = "none";
       renderStats();
       renderProductsTable();
       renderOrdersTable();
@@ -719,23 +732,109 @@
       renderRxTable();
     }
 
-    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === "1") showPanel();
+    // Verify every admin action on the server before applying locally
+    async function authorizeAdminAction(action, payload = {}) {
+      try {
+        const res = await fetch("/api/admin/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ action, payload }),
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {}
 
-    document.getElementById("admin-login-form")?.addEventListener("submit", (e) => {
+        if (res.status === 401) {
+          showLogin("Your session expired. Please sign in again.");
+          APP.showToast("Please sign in again.");
+          return false;
+        }
+        if (!res.ok) {
+          APP.showToast(data.error || "Action blocked by server.");
+          return false;
+        }
+        return true;
+      } catch (_) {
+        APP.showToast("Could not reach the server to verify this action.");
+        return false;
+      }
+    }
+
+    // Check existing HttpOnly session cookie with the server
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/session", {
+          method: "GET",
+          credentials: "same-origin",
+        });
+        if (!res.ok) {
+          showLogin();
+          return;
+        }
+        const data = await res.json();
+        if (data.authenticated) showPanel();
+        else if (data.configured === false) {
+          showLogin("Admin password is not configured on the server yet.");
+        } else showLogin();
+      } catch (_) {
+        showLogin();
+      }
+    })();
+
+    document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pass = document.getElementById("admin-pass").value.trim();
-      if (pass === "madobai2026") {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+      const passInput = document.getElementById("admin-pass");
+      const password = passInput.value;
+      if (!password) {
+        showLogin("Please enter the admin password.");
+        return;
+      }
+      if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Signing In...";
+      }
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ password }),
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {}
+
+        if (!res.ok || !data.authenticated) {
+          showLogin(data.error || "Incorrect password.");
+          passInput.value = "";
+          passInput.focus();
+          return;
+        }
+        passInput.value = "";
         showPanel();
         APP.showToast("Welcome to SMS Madobai Admin!");
-      } else {
-        APP.showToast("Incorrect passcode. Demo hint: madobai2026");
+      } catch (_) {
+        showLogin("Could not reach the login server. Please try again.");
+      } finally {
+        if (loginBtn) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Sign In";
+        }
       }
     });
 
-    document.getElementById("admin-logout")?.addEventListener("click", () => {
-      sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      location.reload();
+    document.getElementById("admin-logout")?.addEventListener("click", async () => {
+      try {
+        await fetch("/api/admin/logout", {
+          method: "POST",
+          credentials: "same-origin",
+        });
+      } catch (_) {}
+      showLogin();
+      APP.showToast("Logged out.");
     });
 
     // Tabs
@@ -785,29 +884,50 @@
         .join("");
 
       tbody.querySelectorAll("[data-adm-stock]").forEach((b) =>
-        b.addEventListener("click", () => {
+        b.addEventListener("click", async () => {
           const i = Number(b.getAttribute("data-adm-stock"));
           const items = getAllEditableProducts();
+          const target = items[i];
+          if (!target) return;
+          const ok = await authorizeAdminAction("product.toggle_stock", {
+            id: target.id,
+            inStock: !target.inStock,
+          });
+          if (!ok) return;
           items[i].inStock = !items[i].inStock;
           saveEditableProducts(items);
           renderProductsTable();
         })
       );
       tbody.querySelectorAll("[data-adm-hide]").forEach((b) =>
-        b.addEventListener("click", () => {
+        b.addEventListener("click", async () => {
           const i = Number(b.getAttribute("data-adm-hide"));
           const items = getAllEditableProducts();
+          const target = items[i];
+          if (!target) return;
+          const ok = await authorizeAdminAction("product.toggle_hidden", {
+            id: target.id,
+            hidden: !target.hidden,
+          });
+          if (!ok) return;
           items[i].hidden = !items[i].hidden;
           saveEditableProducts(items);
           renderProductsTable();
         })
       );
       tbody.querySelectorAll("[data-adm-price]").forEach((b) =>
-        b.addEventListener("click", () => {
+        b.addEventListener("click", async () => {
           const i = Number(b.getAttribute("data-adm-price"));
           const items = getAllEditableProducts();
-          const next = prompt(`New price in Naira for "${items[i].name}":`, items[i].price);
+          const target = items[i];
+          if (!target) return;
+          const next = prompt(`New price in Naira for "${target.name}":`, target.price);
           if (next && !isNaN(Number(next)) && Number(next) > 0) {
+            const ok = await authorizeAdminAction("product.update_price", {
+              id: target.id,
+              price: Number(next),
+            });
+            if (!ok) return;
             items[i].price = Number(next);
             saveEditableProducts(items);
             renderProductsTable();
@@ -816,10 +936,14 @@
         })
       );
       tbody.querySelectorAll("[data-adm-del]").forEach((b) =>
-        b.addEventListener("click", () => {
+        b.addEventListener("click", async () => {
           const i = Number(b.getAttribute("data-adm-del"));
           const items = getAllEditableProducts();
-          if (confirm(`Delete "${items[i].name}"?`)) {
+          const target = items[i];
+          if (!target) return;
+          if (confirm(`Delete "${target.name}"?`)) {
+            const ok = await authorizeAdminAction("product.delete", { id: target.id });
+            if (!ok) return;
             items.splice(i, 1);
             saveEditableProducts(items);
             renderProductsTable();
@@ -831,9 +955,14 @@
 
     // Add New Product
     const getNewProdImg = bindImageUpload("adm-p-file", "adm-p-preview", "adm-p-fname", "adm-p-thumb");
-    document.getElementById("admin-add-product-form")?.addEventListener("submit", (e) => {
+    document.getElementById("admin-add-product-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const up = getNewProdImg();
+      const name = document.getElementById("adm-p-name").value.trim();
+      const price = Number(document.getElementById("adm-p-price").value);
+      const ok = await authorizeAdminAction("product.add", { name, price });
+      if (!ok) return;
+
       const items = getAllEditableProducts();
       const cat = document.getElementById("adm-p-cat").value;
       const defaultImg = {
@@ -850,9 +979,9 @@
 
       items.unshift({
         id: "prod-" + Date.now(),
-        name: document.getElementById("adm-p-name").value.trim(),
+        name,
         category: cat,
-        price: Number(document.getElementById("adm-p-price").value),
+        price,
         shape: document.getElementById("adm-p-shape").value,
         material: document.getElementById("adm-p-material").value,
         gender: document.getElementById("adm-p-gender").value,
@@ -876,7 +1005,9 @@
     });
 
     // Export JSON for permanent update
-    document.getElementById("admin-export-json")?.addEventListener("click", () => {
+    document.getElementById("admin-export-json")?.addEventListener("click", async () => {
+      const ok = await authorizeAdminAction("product.export");
+      if (!ok) return;
       const blob = new Blob([JSON.stringify(getAllEditableProducts(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -940,27 +1071,41 @@
         : `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);">No orders yet. Place a test order on Checkout to see payment &amp; delivery controls here.</td></tr>`;
 
       tbody.querySelectorAll("[data-ord-pay]").forEach((sel) => {
-        sel.addEventListener("change", () => {
+        sel.addEventListener("change", async () => {
           const i = Number(sel.getAttribute("data-ord-pay"));
           const orders = readList(ORDERS_KEY);
-          if (orders[i]) {
-            orders[i].paymentStatus = sel.value;
-            writeList(ORDERS_KEY, orders);
+          if (!orders[i]) return;
+          const ok = await authorizeAdminAction("order.update_payment", {
+            id: orders[i].id,
+            status: sel.value,
+          });
+          if (!ok) {
             renderOrdersTable();
-            APP.showToast(`Payment marked as ${sel.value}`);
+            return;
           }
+          orders[i].paymentStatus = sel.value;
+          writeList(ORDERS_KEY, orders);
+          renderOrdersTable();
+          APP.showToast(`Payment marked as ${sel.value}`);
         });
       });
       tbody.querySelectorAll("[data-ord-del]").forEach((sel) => {
-        sel.addEventListener("change", () => {
+        sel.addEventListener("change", async () => {
           const i = Number(sel.getAttribute("data-ord-del"));
           const orders = readList(ORDERS_KEY);
-          if (orders[i]) {
-            orders[i].deliveryStatus = sel.value;
-            writeList(ORDERS_KEY, orders);
+          if (!orders[i]) return;
+          const ok = await authorizeAdminAction("order.update_delivery", {
+            id: orders[i].id,
+            status: sel.value,
+          });
+          if (!ok) {
             renderOrdersTable();
-            APP.showToast(`Delivery marked as ${sel.value}`);
+            return;
           }
+          orders[i].deliveryStatus = sel.value;
+          writeList(ORDERS_KEY, orders);
+          renderOrdersTable();
+          APP.showToast(`Delivery marked as ${sel.value}`);
         });
       });
     }

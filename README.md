@@ -20,9 +20,11 @@ Mobile-first e-commerce website for **SMS Madobai Eyewears** (Sabon Gari Market,
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | **Yes** | Vercel Project Settings → Environment Variables (or local `.env.local`) | Server-side API key from Google AI Studio |
 | `GEMINI_MODEL` | No | Same as above | Optional override (defaults to `gemini-3.5-flash-lite`) |
+| `ADMIN_PASSWORD` | **Yes** | Same as above | Server-side password for `/api/admin/login` and `/api/admin/action` |
+| `ADMIN_SESSION_SECRET` | No | Same as above | Optional 16+ char secret for signing admin session cookies |
 
 **Security rules:**
-- Never put `GEMINI_API_KEY` in any `.html`, `js/*.js`, or `data/*.js` file.
+- Never put `GEMINI_API_KEY` or `ADMIN_PASSWORD` in any `.html`, `js/*.js`, `data/*.js`, or `*.md` file.
 - Never commit `.env` or `.env.local` to GitHub (already ignored in `.gitignore`).
 - Never use `NEXT_PUBLIC_` or other client-exposed prefixes.
 
